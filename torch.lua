@@ -1,10 +1,10 @@
 local function on_flood(pos, oldnode, newnode)
-	add_item(pos, ItemStack("etherium_stuff:torch 1"))
+	core.add_item(pos, ItemStack("etherium_stuff:torch 1"))
 	-- Play flame-extinguish sound if liquid is not an 'igniter'
-	local nodedef = registered_items[newnode.name]
+	local nodedef = core.registered_items[newnode.name]
 	if not (nodedef and nodedef.groups and
 			nodedef.groups.igniter and nodedef.groups.igniter > 0) then
-		sound_play(
+		core.sound_play(
 			"default_cool_lava",
 			{pos = pos, max_hear_distance = 16, gain = 0.1}
 		)
@@ -13,7 +13,7 @@ local function on_flood(pos, oldnode, newnode)
 	return false
 end
 
-register_node("etherium_stuff:torch", {
+core.register_node("etherium_stuff:torch", {
 	description = "Etherium Torch",
 	drawtype = "mesh",
 	mesh = "torch_floor.obj",
@@ -68,7 +68,7 @@ register_node("etherium_stuff:torch", {
 	on_rotate = false
 })
 
-register_node("etherium_stuff:torch_wall", {
+core.register_node("etherium_stuff:torch_wall", {
 	drawtype = "mesh",
 	mesh = "torch_wall.obj",
 	tiles = {{
@@ -92,7 +92,7 @@ register_node("etherium_stuff:torch_wall", {
 	on_rotate = false
 })
 
-register_node("etherium_stuff:torch_ceiling", {
+core.register_node("etherium_stuff:torch_ceiling", {
 	drawtype = "mesh",
 	mesh = "torch_ceiling.obj",
 	tiles = {{
@@ -116,7 +116,7 @@ register_node("etherium_stuff:torch_ceiling", {
 	on_rotate = false
 })
 
-register_lbm({
+core.register_lbm({
 	name = "etherium_stuff:3dtorch",
 	nodenames = {"etherium_stuff:torch", "torches:floor", "torches:wall"},
 	action = function(pos, node)
