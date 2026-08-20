@@ -38,8 +38,8 @@ core.register_node("etherium_stuff:torch", {
 	sounds = default.node_sound_wood_defaults(),
 	on_place = function(itemstack, placer, pointed_thing)
 		local under = pointed_thing.under
-		local node = get_node(under)
-		local def = registered_nodes[node.name]
+		local node = core.get_node(under)
+		local def = core.registered_nodes[node.name]
 		if def and def.on_rightclick and
 			not (placer and placer:is_player() and
 			placer:get_player_control().sneak) then
@@ -48,7 +48,7 @@ core.register_node("etherium_stuff:torch", {
 		end
 
 		local above = pointed_thing.above
-		local wdir = dir_to_wallmounted(vector.subtract(under, above))
+		local wdir = core.dir_to_wallmounted(vector.subtract(under, above))
 		local fakestack = itemstack
 		if wdir == 0 then
 			fakestack:set_name("etherium_stuff:torch_ceiling")
@@ -58,7 +58,7 @@ core.register_node("etherium_stuff:torch", {
 			fakestack:set_name("etherium_stuff:torch_wall")
 		end
 
-		itemstack = item_place(fakestack, placer, pointed_thing, wdir)
+		itemstack = core.item_place(fakestack, placer, pointed_thing, wdir)
 		itemstack:set_name("etherium_stuff:torch")
 
 		return itemstack
