@@ -23,7 +23,8 @@ minetest.register_node("etherium_stuff:crystal_water_source", {
 			},
 		},
 	},
-	alpha = 200,
+	use_texture_alpha = "clip",
+	--200
 	paramtype = "light",
 	light_source = default.LIGHT_MAX,
 	walkable = false,
@@ -68,7 +69,7 @@ minetest.register_node("etherium_stuff:crystal_water_flowing", {
 			},
 		},
 	},
-	alpha = 200,
+	use_texture_alpha = "clip",
 	paramtype = "light",
 	paramtype2 = "flowingliquid",
 	light_source = default.LIGHT_MAX,
